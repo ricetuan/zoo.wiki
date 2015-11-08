@@ -3,6 +3,11 @@
 今までははまった内容を少しまとめます。
 
 ###基礎知識
+移行する時、重要なファイルは
+ - Android.mk
+ - Application.mk
+ - AndroidManifest.xml android権限系やプラグインなど関連の設定
+ - *.properties
 
 ##NDK build error
 エラーメッセージも表示されないので、「NDK build failed」が表示されて、非常に分かりづらい  
@@ -42,10 +47,6 @@ IAPを使う時、google-play-services_libをも必要になる。
 代わりにstringstreamを使う
 参考:http://qiita.com/hp0me/items/349fb50ebed2d3d468be
 
-###unknown reloc type 160 ERROR
-NDK buildのバグらしい、実際ndk10eで動かす時、このようなエラーが出た。10cに変わると治る
-参考：http://stackoverflow.com/questions/32469210/r-sh-got32-unexpected-by-android-loader-for-atomic-exchange
-
 ###sdk_boxはgunstl_shared or guntsl_staticしか動かない
 SDK_Box:cocos2dのプラグインを自由にinstallできるツール。rubyのgemみたいが、可用率非常に低い！
 http://sdkbox-doc.github.io/en/
@@ -61,6 +62,11 @@ sdk_boxのプラグインはgunstl系のコンパイルしか通らない
     c++_static      -> Use the LLVM libc++ as a static library.
     c++_shared      -> Use the LLVM libc++ as a shared library.
 ```
+
+##Running ERROR
+###unknown reloc type 160 ERROR
+NDK buildのバグらしい、実際ndk10eで動かす時、このようなエラーが出た。10cに変わると治る
+参考：http://stackoverflow.com/questions/32469210/r-sh-got32-unexpected-by-android-loader-for-atomic-exchange
 
 ##gunstl_系のコンパイルはshared_ptrがおかしい
 明示的に#include <memory>にする必要がある。shared_ptrが使える条件はGCCのバージョンが高い、つまりcplusplus > 201103。

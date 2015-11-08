@@ -84,6 +84,14 @@ sdk_boxのプラグインはgunstl系のコンパイルしか通らない
     c++_shared      -> Use the LLVM libc++ as a shared library.
 ```
 
+###org.cocos2dx.lib.Cocos2dxActivity not found
+```
+cp -r cocos2d/cocos/platform/android/java/src proj.android/src
+```
+
+###antエラーbuild.xmlの中にエラーが出た
+基本パスの問題、その関連のパスが正しく設定されたかどうかを確認する。
+
 ##Running ERROR
 ###unknown reloc type 160 ERROR
 NDK buildのバグらしい、実際ndk10eで動かす時、このようなエラーが出た。10cに変わると治る

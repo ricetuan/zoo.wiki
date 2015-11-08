@@ -5,7 +5,17 @@
 ###基礎知識
 
 ###NDK build error
-1.
+エラーメッセージも表示されないので、「NDK build failed」が表示されて、非常に分かりづらい
+NDK build errorの時、以下の原因が考えられる。
+1.build-cfg.jsonが正しく設定されていない
+cocosソースとpre-buildはNDK_module_pathが番う、基本cocos sourceからbuildすると、最低以下の内容を設定する必要がある。
+```
+  "ndk_module_path" :[
+        "../cocos2d",
+        "../cocos2d/cocos",
+        "../cocos2d/external"
+    ],
+```
 
 
 ##build ERROR

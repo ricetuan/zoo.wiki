@@ -4,15 +4,29 @@
 
 ###基礎知識
 
+###NDK build error
+1.
+
+
+##build ERROR
+###std::to_stringやstd::stoiなどmethodがandroid buildする時使えない
+```
+   int i = 10;
+    std::stringstream name;
+    name << "name_" << i;
+    std::string myName = name.str(); //name_10
+```
+代わりにstringstreamを使う
+参考:http://qiita.com/hp0me/items/349fb50ebed2d3d468be
+
 ###unknown reloc type 160 ERROR
 NDK buildのバグらしい、実際ndk10eで動かす時、このようなエラーが出た。10cに変わると治る
 参考：http://stackoverflow.com/questions/32469210/r-sh-got32-unexpected-by-android-loader-for-atomic-exchange
 
-
-参考：http://blog.csdn.net/dreamcs/article/details/42921839
-
 ###sdk_boxはgunstl_shared or guntsl_staticしか動かない
-コンパイルの方法によって、sdk_boxのプラグインはgunstl系のコンパイルしか通らない
+SDK_Box:cocos2dのプラグインを自由にinstallできるツール。rubyのgemみたいが、可用率非常に低い！
+http://sdkbox-doc.github.io/en/
+sdk_boxのプラグインはgunstl系のコンパイルしか通らない
 ```
     system          -> Use the default minimal system C++ runtime library.
     gabi++_static   -> Use the GAbi++ runtime as a static library.

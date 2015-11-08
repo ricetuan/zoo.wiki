@@ -2,12 +2,30 @@
 たくさん動かないバグやbuildできない問題がありましたが、一応動かせることができた。
 今までははまった内容を少しまとめます。
 
-###基礎知識
+##基礎
+###ファイル説明
 移行する時、重要なファイルは
- - Android.mk
- - Application.mk
+ - Android.mk ： **あなたの**android projectをcomplieする時必要なファイルとlibの定義
+ - Application.mk　：　**システムの**android projectをcomplieする時必要なファイルとlibの定義
  - AndroidManifest.xml android権限系やプラグインなど関連の設定
- - *.properties
+ - *.properties　：関連ファイルやlibのパス設定など
+
+###cocos_studioを使う時
+```
+LOCAL_WHOLE_STATIC_LIBRARIES += cocostudio_static
+```
+
+###CPPファイルを一括で全部入れる
+```
+CPP_FILES := $(shell find $(LOCAL_PATH)/../../Classes -name *.cpp)
+LOCAL_SRC_FILES := hellocpp/main.cpp \
+LOCAL_SRC_FILES += $(CPP_FILES:$(LOCAL_PATH)/%=%)
+```
+
+###その他のinclude(boostなど)
+```
+LOCAL_C_INCLUDES += $(LOCAL_PATH)/../../cocos2d/cocos/ui
+```
 
 ##NDK build error
 エラーメッセージも表示されないので、「NDK build failed」が表示されて、非常に分かりづらい  

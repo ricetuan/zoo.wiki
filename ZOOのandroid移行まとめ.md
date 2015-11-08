@@ -5,8 +5,9 @@
 ###基礎知識
 
 ###NDK build error
-エラーメッセージも表示されないので、「NDK build failed」が表示されて、非常に分かりづらい
-NDK build errorの時、以下の原因が考えられる。
+エラーメッセージも表示されないので、「NDK build failed」が表示されて、非常に分かりづらい  
+NDK build errorの時、以下の原因が考えられる。 
+ 
 1.build-cfg.jsonが正しく設定されていない
 cocosソースとpre-buildはNDK_module_pathが番う、基本cocos sourceからbuildすると、最低以下の内容を設定する必要がある。
 ```
@@ -17,6 +18,18 @@ cocosソースとpre-buildはNDK_module_pathが番う、基本cocos sourceから
     ],
 ```
 
+2.ant pathやsdk pathなど環境変数が正しく設定されていない、が正しく設定されていない
+ .bashRcを一回全部消して、cocosのdirの下のsteup.pyから一から設定し直すことがオススメ。  
+
+3.project.propertiesに間違えた属性を設定した。
+sdk_boxを使って、自動設定を行う時、たまにproject.propertiesに不適切なパスを書かれたことがある。
+その時、そのパスを直したら、うまく動かすことができる。
+  
+4.sdk関連のAPIやツールがインストールがされていない
+android SDKをdownloadした後、SDK managerを開いて、関連のAPIとplatform toolsをインストールする必要がある。
+IAPを使う時、google-play-services_libをも必要になる。
+
+以上４点がクリアできれば、基本ファイルをbuildのところに入るとおもいます。
 
 ##build ERROR
 ###std::to_stringやstd::stoiなどmethodがandroid buildする時使えない
@@ -75,3 +88,6 @@ sdk_boxのプラグインはgunstl系のコンパイルしか通らない
 #endif
 ```
 参考：http://blog.csdn.net/dreamcs/article/details/42921839
+
+#感想
+環境整備が大変、eclipseが使えにくい、バージョンとpluginがとても多い。

@@ -9,6 +9,7 @@
  - Application.mk　：　**システムの**android projectをcomplieする時必要なファイルとlibの定義
  - AndroidManifest.xml android権限系やプラグインなど関連の設定
  - *.properties　：関連ファイルやlibのパス設定など
+詳細の説明：http://android.mk/
 
 ###cocos_studioを使う時
 ```

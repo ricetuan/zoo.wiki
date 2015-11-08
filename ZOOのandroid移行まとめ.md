@@ -2,8 +2,17 @@
 たくさん動かないバグやbuildできない問題がありましたが、一応動かせることができた。
 今までははまった内容を少しまとめます。
 
+###基礎知識
 
-##sdk_boxはgun_stlしか動かない
+###unknown reloc type 160 ERROR
+NDK buildのバグらしい、実際ndk10eで動かす時、このようなエラーが出た。10cに変わると治る
+参考：http://stackoverflow.com/questions/32469210/r-sh-got32-unexpected-by-android-loader-for-atomic-exchange
+
+
+参考：http://blog.csdn.net/dreamcs/article/details/42921839
+
+###sdk_boxはgunstl_shared or guntsl_staticしか動かない
+コンパイルの方法によって、sdk_boxのプラグインはgunstl系のコンパイルしか通らない
 ```
     system          -> Use the default minimal system C++ runtime library.
     gabi++_static   -> Use the GAbi++ runtime as a static library.
@@ -15,3 +24,30 @@
     c++_static      -> Use the LLVM libc++ as a static library.
     c++_shared      -> Use the LLVM libc++ as a shared library.
 ```
+
+##gunstl_系のコンパイルはshared_ptrがおかしい
+明示的に#include <memory>にする必要がある。shared_ptrが使える条件はGCCのバージョンが高い、つまりcplusplus > 201103。
+コンパイルができても、実際point回収する時がcrashする。(C++staticはその問題がない)おそらく、shared_ptrの使用が何か違うかも。
+```
+#if __cplusplus >= 201103L
+#  include <exception>        	  // std::exception
+#  include <typeinfo>         	  // std::type_info in get_deleter
+#  include <iosfwd>           	  // std::basic_ostream
+#  include <ext/atomicity.h>
+#  include <ext/concurrence.h>
+#  include <bits/functexcept.h>
+#  include <bits/stl_function.h>  // std::less
+#  include <bits/uses_allocator.h>
+#  include <type_traits>
+#  include <functional>
+#  include <debug/debug.h>
+#  include <bits/unique_ptr.h>
+#  include <bits/shared_ptr.h>
+#  if _GLIBCXX_USE_DEPRECATED
+#    include <backward/auto_ptr.h>
+#  endif
+#else
+#  include <backward/auto_ptr.h>
+#endif
+```
+参考：http://blog.csdn.net/dreamcs/article/details/42921839

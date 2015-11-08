@@ -28,8 +28,10 @@ LOCAL_SRC_FILES += $(CPP_FILES:$(LOCAL_PATH)/%=%)
 LOCAL_C_INCLUDES += $(LOCAL_PATH)/../../cocos2d/cocos/ui
 ```
 
+
 ##NDK build error
-エラーメッセージも表示されないので、「NDK build failed」が表示されて、非常に分かりづらい  
+以下の説明は基本cocos compile -p androidベースでやっている。
+NDK buildする時、エラーメッセージも表示されないので、「NDK build failed」だけが表示されて、非常に分かりづらい  
 NDK build errorの時、以下の原因が考えられる。 
  
 ###build-cfg.jsonが正しく設定されていない

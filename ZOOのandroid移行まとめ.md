@@ -95,5 +95,12 @@ NDK buildのバグらしい、実際ndk10eで動かす時、このようなエ�
 ```
 参考：http://blog.csdn.net/dreamcs/article/details/42921839
 
+#より良いandroidシフトする方
+1.環境をまっさらにして、基本なandroidの環境を整える。（NDK，sdkなどなど）
+2.関連ツールを整備する（eclipseのApplication native のdebug機能が使えると一番）
+3.関連プラグインを入れる。（最初の状態は一番入れやすい）
+4.コードを盛り込む
+5.コード上androidところの不具合を修正。
+
 #感想
 環境整備が大変、eclipseが使えにくい、バージョンとpluginがとても多い。
